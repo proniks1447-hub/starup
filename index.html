@@ -6,49 +6,48 @@
 <title>StarUP — Кейсы и Апгрейд</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; user-select: none; -webkit-tap-highlight-color: transparent; }
-  body { background: radial-gradient(circle at top, #131c31 0%, #070a12 100%); color: #fff; min-height: 100vh; display: flex; flex-direction: column; padding: 14px; }
-  .header { display: flex; justify-content: space-between; align-items: center; background: rgba(19, 26, 41, 0.85); backdrop-filter: blur(10px); padding: 12px 16px; border-radius: 16px; border: 1px solid rgba(56, 189, 248, 0.25); box-shadow: 0 4px 20px rgba(0,0,0,0.4); margin-bottom: 14px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; user-select: none; }
+  body { background: radial-gradient(circle at top, #111b33 0%, #070a12 100%); color: #fff; min-height: 100vh; display: flex; flex-direction: column; padding: 14px; }
+  .header { display: flex; justify-content: space-between; align-items: center; background: rgba(19, 26, 41, 0.85); backdrop-filter: blur(10px); padding: 12px 16px; border-radius: 16px; border: 1px solid rgba(56, 189, 248, 0.25); margin-bottom: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
   .logo { font-size: 21px; font-weight: 900; letter-spacing: 0.5px; }
   .logo span { color: #38bdf8; text-shadow: 0 0 12px rgba(56, 189, 248, 0.6); }
-  .bal { background: linear-gradient(135deg, #1e293b, #0f172a); padding: 7px 14px; border-radius: 12px; font-weight: 800; color: #fbbf24; font-size: 16px; border: 1px solid rgba(251, 191, 36, 0.35); box-shadow: 0 0 12px rgba(251, 191, 36, 0.15); }
-  .tabs { display: flex; gap: 10px; margin-bottom: 14px; background: rgba(19, 26, 41, 0.7); padding: 5px; border-radius: 14px; border: 1px solid #1f2b42; }
-  .tab { flex: 1; padding: 11px; text-align: center; border-radius: 10px; font-weight: 800; cursor: pointer; color: #94a3b8; transition: 0.25s; font-size: 14px; }
-  .tab.active { background: linear-gradient(135deg, #0284c7, #38bdf8); color: #fff; box-shadow: 0 4px 15px rgba(2, 132, 199, 0.45); }
+  .bal { background: linear-gradient(135deg, #1e293b, #0f172a); padding: 7px 14px; border-radius: 12px; font-weight: 800; color: #fbbf24; font-size: 16px; border: 1px solid rgba(251, 191, 36, 0.3); box-shadow: 0 0 10px rgba(251, 191, 36, 0.15); }
+  .tabs { display: flex; gap: 10px; margin-bottom: 14px; }
+  .tab { flex: 1; padding: 12px; text-align: center; background: rgba(19, 26, 41, 0.8); border-radius: 14px; font-weight: 800; cursor: pointer; border: 1px solid #1f2b42; color: #94a3b8; transition: 0.2s; }
+  .tab.active { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border-color: #38bdf8; box-shadow: 0 0 16px rgba(56, 189, 248, 0.35); }
   .section { display: none; flex-direction: column; gap: 12px; }
   .section.active { display: flex; }
 
-  .roulette-wrap { position: relative; background: #0d1322; border: 2px solid #1e2d4a; border-radius: 18px; height: 116px; overflow: hidden; display: flex; align-items: center; box-shadow: inset 0 0 25px rgba(0,0,0,0.8); }
-  .pointer { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #38bdf8; transform: translateX(-50%); z-index: 10; box-shadow: 0 0 15px #38bdf8; }
-  .pointer::before { content: '▼'; position: absolute; top: 0; left: 50%; transform: translateX(-50%); color: #38bdf8; font-size: 14px; }
-  .pointer::after { content: '▲'; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); color: #38bdf8; font-size: 14px; }
+  .roulette-wrap { position: relative; background: #0f172a; border: 2px solid #2563eb; border-radius: 18px; height: 116px; overflow: hidden; display: flex; align-items: center; box-shadow: inset 0 0 25px rgba(0,0,0,0.8), 0 0 15px rgba(37, 99, 235, 0.25); }
+  .pointer { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #38bdf8; transform: translateX(-50%); z-index: 10; box-shadow: 0 0 14px #38bdf8; }
+  .pointer::before { content: '▼'; position: absolute; top: -2px; left: 50%; transform: translateX(-50%); color: #38bdf8; font-size: 15px; }
+  .pointer::after { content: '▲'; position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%); color: #38bdf8; font-size: 15px; }
   .track { display: flex; gap: 10px; padding-left: 50%; will-change: transform; }
-  .item { min-width: 92px; height: 84px; background: linear-gradient(180deg, #1a253c 0%, #111827 100%); border-radius: 14px; border: 1px solid #2b3b5c; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: #fbbf24; }
-  .item.win { border-color: #38bdf8; background: linear-gradient(180deg, #163859 0%, #0f2338 100%); box-shadow: 0 0 12px rgba(56, 189, 248, 0.25); }
-  .item.lose { color: #94a3b8; border-color: #243047; }
+  .item { min-width: 90px; height: 84px; background: linear-gradient(180deg, #1e293b, #131a29); border-radius: 14px; border: 1px solid #334155; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: #fbbf24; }
+  .item.win { border-color: #38bdf8; background: linear-gradient(180deg, #173a5e, #0f253d); box-shadow: 0 0 12px rgba(56, 189, 248, 0.25); }
+  .item.lose { color: #94a3b8; }
 
   .cases-grid { display: flex; flex-direction: column; gap: 10px; }
-  .case-card { background: rgba(19, 26, 41, 0.85); border: 1px solid #1f2d47; border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 14px rgba(0,0,0,0.3); }
-  .case-info h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .case-card { background: rgba(19, 26, 41, 0.85); border: 1px solid #1f2b42; border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .case-info h3 { font-size: 16px; margin-bottom: 4px; font-weight: 800; }
   .case-info p { font-size: 12px; color: #94a3b8; }
-  .btn { background: linear-gradient(135deg, #0284c7, #38bdf8); border: none; color: #fff; font-weight: 800; padding: 11px 18px; border-radius: 12px; cursor: pointer; font-size: 14px; box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35); transition: transform 0.1s; }
-  .btn:active { transform: scale(0.96); }
+  .btn { background: linear-gradient(135deg, #0284c7, #38bdf8); border: none; color: #fff; font-weight: 800; padding: 11px 18px; border-radius: 12px; cursor: pointer; font-size: 14px; box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-  .upg-box { background: rgba(19, 26, 41, 0.85); border: 1px solid #1f2d47; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 16px; box-shadow: 0 6px 24px rgba(0,0,0,0.4); }
+  .upg-box { background: rgba(19, 26, 41, 0.85); border: 1px solid #1f2b42; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
   .wheel-wrap { position: relative; width: 224px; height: 224px; display: flex; align-items: center; justify-content: center; }
-  .wheel { width: 100%; height: 100%; border-radius: 50%; position: relative; box-shadow: 0 0 25px rgba(56, 189, 248, 0.2); }
-  .wheel-center { position: absolute; width: 146px; height: 146px; background: radial-gradient(circle, #111827 0%, #070a12 100%); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid #243352; z-index: 3; box-shadow: inset 0 0 15px rgba(0,0,0,0.8); }
-  .wheel-chance { font-size: 28px; font-weight: 900; color: #38bdf8; text-shadow: 0 0 12px rgba(56, 189, 248, 0.5); }
-  .wheel-sub { font-size: 12px; color: #cbd5e1; margin-top: 2px; font-weight: 600; }
-
-  .arrow-orbit { position: absolute; inset: -12px; z-index: 5; pointer-events: none; transition: transform 3.3s cubic-bezier(0.1, 0.88, 0.18, 1); }
-  .arrow-head { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 20px solid #fbbf24; filter: drop-shadow(0 0 8px #fbbf24); }
+  .wheel-ring { width: 200px; height: 200px; border-radius: 50%; position: relative; box-shadow: 0 0 25px rgba(56, 189, 248, 0.2); }
+  .wheel-center { position: absolute; width: 144px; height: 144px; background: #0a0e17; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px solid #1f2b42; z-index: 2; }
+  .wheel-chance { font-size: 28px; font-weight: 900; color: #38bdf8; }
+  .wheel-sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+  .pointer-orbit { position: absolute; inset: 0; z-index: 10; pointer-events: none; transition: transform 3.3s cubic-bezier(0.12, 0.86, 0.22, 1); }
+  .pointer-needle { position: absolute; top: -2px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 11px solid transparent; border-right: 11px solid transparent; border-top: 20px solid #fbbf24; filter: drop-shadow(0 0 8px #fbbf24); }
 
   .controls { width: 100%; display: flex; flex-direction: column; gap: 10px; }
   .row { display: flex; gap: 8px; }
-  .chip { flex: 1; padding: 10px; background: #162033; border: 1px solid #263654; border-radius: 11px; text-align: center; font-weight: 800; cursor: pointer; color: #cbd5e1; font-size: 14px; transition: 0.2s; }
-  .chip.active { background: linear-gradient(135deg, #0284c7, #38bdf8); border-color: #7dd3fc; color: #fff; box-shadow: 0 0 12px rgba(56, 189, 248, 0.35); }
-  .big-btn { width: 100%; padding: 14px; font-size: 16px; border-radius: 13px; margin-top: 4px; }
+  .chip { flex: 1; padding: 10px; background: #1a2438; border: 1px solid #2b3a59; border-radius: 12px; text-align: center; font-weight: 800; cursor: pointer; color: #cbd5e1; font-size: 14px; transition: 0.15s; }
+  .chip.active { background: #0284c7; border-color: #38bdf8; color: #fff; box-shadow: 0 0 12px rgba(56, 189, 248, 0.3); }
+  .big-btn { width: 100%; padding: 15px; font-size: 16px; border-radius: 14px; margin-top: 4px; }
   .status { text-align: center; font-weight: 800; min-height: 24px; font-size: 15px; color: #38bdf8; }
 </style>
 </head>
@@ -98,18 +97,18 @@
 <div id="upgrade" class="section">
   <div class="upg-box">
     <div class="wheel-wrap">
-      <div class="wheel" id="wheel"></div>
-      <div class="arrow-orbit" id="arrowOrbit">
-        <div class="arrow-head"></div>
-      </div>
+      <div class="wheel-ring" id="wheelRing"></div>
       <div class="wheel-center">
         <div class="wheel-chance" id="chanceText">40%</div>
         <div class="wheel-sub" id="winPreview">Выигрыш: 10 ⭐</div>
       </div>
+      <div class="pointer-orbit" id="pointerOrbit">
+        <div class="pointer-needle"></div>
+      </div>
     </div>
 
     <div class="controls">
-      <div style="font-size:12px;color:#94a3b8;font-weight:700;">Ставка (звёзды):</div>
+      <div style="font-size:12px;color:#94a3b8;">Ставка (звёзды):</div>
       <div class="row" id="betRow">
         <div class="chip active" onclick="setBet(5, this)">5 ⭐</div>
         <div class="chip" onclick="setBet(15, this)">15 ⭐</div>
@@ -117,7 +116,7 @@
         <div class="chip" onclick="setBet('all', this)">Всё</div>
       </div>
 
-      <div style="font-size:12px;color:#94a3b8;font-weight:700;">Множитель:</div>
+      <div style="font-size:12px;color:#94a3b8;">Множитель:</div>
       <div class="row" id="multRow">
         <div class="chip" onclick="setMult(1.5, 55, this)">x1.5</div>
         <div class="chip active" onclick="setMult(2, 40, this)">x2</div>
@@ -135,44 +134,44 @@
   const tg = window.Telegram.WebApp;
   tg.expand();
 
-  const userId = (tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user.id : 'guest';
-  const storageKey = 'starup_bal_' + userId;
-  const urlParams = new URLSearchParams(window.location.search);
-  const urlBal = parseInt(urlParams.get('bal') || '0', 10);
-
-  let savedBal = localStorage.getItem(storageKey);
-  let balance = (savedBal !== null && !isNaN(parseInt(savedBal, 10))) ? parseInt(savedBal, 10) : (isNaN(urlBal) ? 0 : urlBal);
-  if (!isNaN(urlBal) && urlBal > 0 && savedBal === null) {
-    balance = urlBal;
-  }
-
-  function autoSave() {
-    localStorage.setItem(storageKey, String(balance));
-    try {
-      if (tg.CloudStorage) {
-        tg.CloudStorage.setItem('stars_balance', String(balance));
-      }
-    } catch (e) {}
-  }
-
-  function cryptoRand() {
+  function secureRandom() {
     const arr = new Uint32Array(1);
     window.crypto.getRandomValues(arr);
-    return arr[0] / (0xFFFFFFFF + 1);
+    return arr[0] / 4294967296;
   }
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const startBal = parseInt(urlParams.get('bal') || '0', 10);
+  const savedBal = localStorage.getItem('starup_bal');
+  let balance = !isNaN(startBal) && startBal > 0 ? startBal : (savedBal !== null ? parseInt(savedBal, 10) : 0);
+  if (isNaN(balance)) balance = 0;
 
   let spinning = false;
   let currentBet = 5;
   let currentMult = 2;
   let currentChance = 40;
-  let arrowAngle = 0;
+  let pointerAngle = 0;
+
+  function saveBalance() {
+    localStorage.setItem('starup_bal', String(balance));
+    try {
+      if (tg.CloudStorage) {
+        tg.CloudStorage.setItem('balance', String(balance));
+      }
+    } catch (e) {}
+  }
 
   function updateUI() {
     document.getElementById('balDisplay').innerText = balance + ' ⭐';
     const actualBet = currentBet === 'all' ? balance : currentBet;
     document.getElementById('winPreview').innerText = 'Выигрыш: ' + Math.floor(actualBet * currentMult) + ' ⭐';
+    updateWheelGradient();
+    saveBalance();
+  }
+
+  function updateWheelGradient() {
     const deg = Math.round((currentChance / 100) * 360);
-    document.getElementById('wheel').style.background = `conic-gradient(#38bdf8 0deg ${deg}deg, #1a2438 ${deg}deg 360deg)`;
+    document.getElementById('wheelRing').style.background = `conic-gradient(#38bdf8 0deg ${deg}deg, #1e293b ${deg}deg 360deg)`;
     document.getElementById('chanceText').innerText = currentChance + '%';
   }
 
@@ -208,7 +207,7 @@
     track.innerHTML = '';
     const winIdx = 32;
     for (let i = 0; i < 40; i++) {
-      const val = (i === winIdx) ? winVal : prizes[Math.floor(cryptoRand() * prizes.length)];
+      const val = (i === winIdx) ? winVal : prizes[Math.floor(secureRandom() * prizes.length)];
       const div = document.createElement('div');
       div.className = 'item ' + (val === 5 ? 'lose' : 'win');
       div.innerText = val + ' ⭐';
@@ -225,19 +224,18 @@
     }
     spinning = true;
     balance -= cost;
-    autoSave();
     updateUI();
 
-    const roll = cryptoRand();
+    const roll = secureRandom();
     const isWin = roll < 0.35;
     const pool = isWin ? [prizes[2], prizes[3]] : [prizes[0], prizes[1]];
-    const prize = pool[Math.floor(cryptoRand() * pool.length)];
+    const prize = pool[Math.floor(secureRandom() * pool.length)];
 
     const winIdx = buildTrack(prizes, prize);
-    const step = 102;
-    const offset = (winIdx * step) + 46 + (cryptoRand() * 36 - 18);
+    const step = 100;
+    const offset = (winIdx * step) + 45 + (secureRandom() * 36 - 18);
 
-    document.getElementById('caseStatus').innerText = '🎰 Крутим рулетку...';
+    document.getElementById('caseStatus').innerText = '🎰 Крутим...';
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         const track = document.getElementById('track');
@@ -248,7 +246,6 @@
 
     setTimeout(() => {
       balance += prize;
-      autoSave();
       updateUI();
       document.getElementById('caseStatus').innerText = prize === 5
         ? '💨 Выпала пустышка: +5 ⭐'
@@ -266,26 +263,22 @@
     }
     spinning = true;
     balance -= bet;
-    autoSave();
     updateUI();
-    document.getElementById('upgStatus').innerText = '🚀 Крутим стрелку...';
+    document.getElementById('upgStatus').innerText = '🚀 Стрелка летит...';
 
-    const roll = cryptoRand() * 100;
+    const roll = secureRandom() * 100;
     const isWin = roll < currentChance;
     const winDegLimit = (currentChance / 100) * 360;
 
-    let stopDeg;
-    if (isWin) {
-      stopDeg = 4 + cryptoRand() * Math.max(2, winDegLimit - 8);
-    } else {
-      stopDeg = winDegLimit + 4 + cryptoRand() * Math.max(2, 352 - winDegLimit);
-    }
+    let stopDeg = isWin
+      ? (6 + secureRandom() * Math.max(4, winDegLimit - 12))
+      : (winDegLimit + 6 + secureRandom() * Math.max(4, 348 - winDegLimit));
 
-    const currentMod = ((arrowAngle % 360) + 360) % 360;
+    const currentMod = ((pointerAngle % 360) + 360) % 360;
     const delta = (stopDeg - currentMod + 360) % 360;
-    arrowAngle += 1440 + delta;
+    pointerAngle += 1800 + delta;
 
-    document.getElementById('arrowOrbit').style.transform = `rotate(${arrowAngle}deg)`;
+    document.getElementById('pointerOrbit').style.transform = `rotate(${pointerAngle}deg)`;
 
     setTimeout(() => {
       if (isWin) {
@@ -293,17 +286,15 @@
         balance += prize;
         document.getElementById('upgStatus').innerText = `✅ Успешный апгрейд! +${prize} ⭐`;
       } else {
-        document.getElementById('upgStatus').innerText = '❌ Слив! Стрелка мимо';
+        document.getElementById('upgStatus').innerText = '❌ Слив! Попробуй ещё раз';
       }
-      autoSave();
       updateUI();
       spinning = false;
-    }, 3400);
+    }, 3450);
   }
 
   buildTrack([5, 10, 25, 40], 10);
   updateUI();
-  autoSave();
 </script>
 </body>
 </html>

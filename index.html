@@ -10,14 +10,11 @@
     --bg-main: #11131e;
     --bg-card: #191c2b;
     --bg-elevated: #22263a;
-    --bg-nav: #1b1e2e;
     --accent-purple: #6c5ce7;
-    --accent-purple-hover: #7d6ff0;
     --accent-gold: #f5b041;
-    --accent-green: #2ecc71;
     --text-main: #ffffff;
     --text-muted: #8a90a6;
-    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-subtle: rgba(255, 255, 255, 0.07);
   }
 
   * {
@@ -44,8 +41,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px;
-    background: rgba(17, 19, 30, 0.92);
+    padding: 12px 14px;
+    background: rgba(17, 19, 30, 0.94);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-subtle);
   }
@@ -53,11 +50,11 @@
   .brand {
     display: flex;
     align-items: center;
-    gap: 6px;
     font-size: 21px;
     font-weight: 800;
     letter-spacing: -0.5px;
     cursor: pointer;
+    flex-shrink: 0;
   }
 
   .brand span.up {
@@ -82,29 +79,30 @@
     gap: 8px;
   }
 
+  /* Clean balance pill matching original RubUP style */
   .balance-pill {
     display: flex;
     align-items: center;
     gap: 6px;
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    padding: 6px 11px;
+    padding: 6px 12px;
     border-radius: 20px;
     font-size: 14px;
     font-weight: 700;
+    white-space: nowrap;
   }
 
-  .star-badge {
+  .star-icon-pill {
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #f39c12, #f1c40f);
-    display: flex;
+    background: #3a7bd5;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     font-size: 11px;
-    color: #11131e;
-    font-weight: 900;
+    color: #fff;
   }
 
   .btn-topup {
@@ -117,7 +115,7 @@
     font-weight: 700;
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(108, 92, 231, 0.35);
-    transition: transform 0.12s;
+    white-space: nowrap;
   }
 
   .btn-topup:active {
@@ -128,13 +126,14 @@
     position: relative;
     width: 34px;
     height: 34px;
+    flex-shrink: 0;
   }
 
   .avatar {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #2c3149, #1d2133);
+    background: #23273d;
     border: 1px solid rgba(255,255,255,0.12);
     display: flex;
     align-items: center;
@@ -151,7 +150,6 @@
     object-fit: cover;
   }
 
-  /* Серая точка индикатор оставлена по запросу */
   .avatar-status-dot {
     position: absolute;
     right: -1px;
@@ -167,16 +165,10 @@
   .section {
     display: none;
     padding: 16px;
-    animation: fadeIn 0.18s ease;
   }
 
   .section.active {
     display: block;
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
   }
 
   .section-title {
@@ -195,7 +187,7 @@
 
   .game-card {
     position: relative;
-    height: 168px;
+    height: 164px;
     border-radius: 20px;
     padding: 14px;
     display: flex;
@@ -204,7 +196,7 @@
     overflow: hidden;
     cursor: pointer;
     border: 1px solid rgba(255,255,255,0.08);
-    transition: transform 0.15s ease;
+    transition: transform 0.14s ease;
   }
 
   .game-card:active {
@@ -212,27 +204,27 @@
   }
 
   .game-card.upgrade-bg {
-    background: radial-gradient(circle at 50% 30%, #c0392b 0%, #5e1616 65%, #2b0c12 100%);
+    background: radial-gradient(circle at 50% 25%, #b83227 0%, #571416 68%, #280b10 100%);
   }
 
   .game-card.cow-bg {
-    background: radial-gradient(circle at 50% 30%, #2980b9 0%, #1b365d 65%, #121c33 100%);
+    background: radial-gradient(circle at 50% 25%, #2471a3 0%, #183254 68%, #10192e 100%);
   }
 
   .game-card.rocket-bg {
-    background: radial-gradient(circle at 50% 30%, #8e44ad 0%, #3c1e5c 65%, #1d1233 100%);
+    background: radial-gradient(circle at 50% 25%, #7d3c98 0%, #371b54 68%, #1a102e 100%);
   }
 
   .game-card.cases-bg {
-    background: radial-gradient(circle at 50% 30%, #6c3483 0%, #2b1d4e 65%, #17132e 100%);
+    background: radial-gradient(circle at 50% 25%, #5b2c6f 0%, #271a47 68%, #141029 100%);
   }
 
   .game-card.crystal-bg {
-    background: radial-gradient(circle at 50% 30%, #9b59b6 0%, #431c5d 65%, #1f1130 100%);
+    background: radial-gradient(circle at 50% 25%, #884ea0 0%, #3d1954 68%, #1c0f2b 100%);
   }
 
   .game-card.plane-bg {
-    background: radial-gradient(circle at 50% 30%, #d35400 0%, #6e2c00 65%, #2b1409 100%);
+    background: radial-gradient(circle at 50% 25%, #ca6f1e 0%, #642800 68%, #261208 100%);
   }
 
   .pvp-tag {
@@ -249,18 +241,16 @@
     z-index: 2;
   }
 
-  .card-art {
+  .card-img {
     position: absolute;
-    top: 10px;
+    top: 12px;
     left: 50%;
     transform: translateX(-50%);
-    width: 112px;
-    height: 112px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
     pointer-events: none;
-    filter: drop-shadow(0 10px 16px rgba(0,0,0,0.55));
+    filter: drop-shadow(0 8px 14px rgba(0,0,0,0.5));
   }
 
   .game-card-title {
@@ -271,12 +261,12 @@
     text-shadow: 0 2px 8px rgba(0,0,0,0.65);
   }
 
-  /* Upgrader View (Strictly styled after reference, zero AI slop) */
+  /* Upgrader View */
   .upgrader-top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .btn-back {
@@ -295,24 +285,24 @@
 
   .upgrader-wheel-wrap {
     position: relative;
-    width: 268px;
-    height: 268px;
-    margin: 6px auto 14px;
+    width: 264px;
+    height: 264px;
+    margin: 4px auto 12px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
   .wheel-canvas {
-    width: 268px;
-    height: 268px;
+    width: 264px;
+    height: 264px;
     display: block;
   }
 
   .wheel-center-btn {
     position: absolute;
-    width: 148px;
-    height: 148px;
+    width: 144px;
+    height: 144px;
     border-radius: 50%;
     background: radial-gradient(circle at 50% 35%, #242942 0%, #151828 100%);
     border: 2px solid rgba(255,255,255,0.08);
@@ -322,7 +312,6 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: transform 0.12s;
     z-index: 5;
   }
 
@@ -334,7 +323,6 @@
     font-size: 28px;
     font-weight: 900;
     color: #ffffff;
-    letter-spacing: -0.5px;
   }
 
   .wheel-center-sub {
@@ -354,7 +342,7 @@
 
   .wheel-pointer {
     position: absolute;
-    bottom: 28px;
+    bottom: 26px;
     left: 50%;
     transform: translateX(-50%);
     width: 24px;
@@ -366,7 +354,7 @@
     text-align: center;
     font-size: 15px;
     color: var(--text-muted);
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     font-weight: 600;
   }
 
@@ -387,29 +375,37 @@
     gap: 12px;
   }
 
+  /* Fixed input row so ½, ×2, MAX never overflow */
   .bet-input-row {
     display: flex;
     align-items: center;
+    gap: 6px;
     background: var(--bg-main);
     border: 1px solid rgba(255,255,255,0.09);
     border-radius: 14px;
-    padding: 4px 12px;
+    padding: 6px 10px;
+    width: 100%;
+    overflow: hidden;
   }
 
   .bet-input-row input {
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+    width: 100%;
     background: transparent;
     border: none;
     color: #fff;
     font-size: 16px;
     font-weight: 700;
-    padding: 10px 6px;
+    padding: 6px 4px;
     outline: none;
   }
 
   .quick-bet-btns {
     display: flex;
-    gap: 6px;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
   }
 
   .q-btn {
@@ -418,9 +414,14 @@
     color: #d0d5e8;
     font-size: 12px;
     font-weight: 700;
-    padding: 6px 9px;
+    padding: 7px 9px;
     border-radius: 9px;
     cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .q-btn:active {
+    transform: scale(0.95);
   }
 
   .mult-grid {
@@ -438,7 +439,6 @@
     font-size: 13px;
     font-weight: 800;
     cursor: pointer;
-    transition: all 0.15s;
   }
 
   .mult-btn.active {
@@ -498,7 +498,7 @@
     background: var(--accent-purple);
     color: #fff;
     border: none;
-    padding: 9px 22px;
+    padding: 9px 20px;
     border-radius: 12px;
     font-size: 14px;
     font-weight: 700;
@@ -565,7 +565,6 @@
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.15s;
   }
 
   .nav-btn.active {
@@ -597,12 +596,6 @@
     border-top-right-radius: 26px;
     border-top: 1px solid rgba(255,255,255,0.1);
     padding: 20px 16px 28px;
-    animation: slideUp 0.2s ease;
-  }
-
-  @keyframes slideUp {
-    from { transform: translateY(100%); }
-    to { transform: translateY(0); }
   }
 
   .modal-header {
@@ -698,7 +691,6 @@
     outline: none;
   }
 
-  /* Toast */
   .toast {
     position: fixed;
     top: 70px;
@@ -714,6 +706,7 @@
     z-index: 200;
     display: none;
     box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    white-space: nowrap;
   }
 </style>
 </head>
@@ -724,7 +717,7 @@
     <div class="brand" onclick="switchTab('games')">Star<span class="up">UP</span></div>
     <div class="header-right">
       <div class="balance-pill">
-        <div class="star-badge">★</div>
+        <span class="star-icon-pill">★</span>
         <span id="balanceDisplay">50 000</span>
       </div>
       <button class="btn-topup" onclick="openTopup()">Пополнить</button>
@@ -741,157 +734,34 @@
   <main id="tab-games" class="section active">
     <h2 class="section-title">Игры</h2>
     <div class="games-grid">
-      <!-- Апгрейд -->
       <div class="game-card upgrade-bg" onclick="openUpgrader()">
-        <div class="card-art">
-          <svg viewBox="0 0 120 120" width="108" height="108">
-            <defs>
-              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ffeaa7"/>
-                <stop offset="45%" stop-color="#f39c12"/>
-                <stop offset="100%" stop-color="#b9770e"/>
-              </linearGradient>
-              <linearGradient id="crestGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#ff4d4d"/>
-                <stop offset="100%" stop-color="#900c3f"/>
-              </linearGradient>
-              <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#f1c40f" stop-opacity="0.75"/>
-                <stop offset="100%" stop-color="#f39c12" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="60" cy="56" r="46" fill="url(#haloGrad)"/>
-            <ellipse cx="60" cy="102" rx="34" ry="9" fill="#5b1919" stroke="#f39c12" stroke-width="2"/>
-            <path d="M46 22 C65 10, 92 24, 94 52 L82 54 C80 34, 64 24, 48 30 Z" fill="url(#crestGrad)"/>
-            <path d="M36 52 C36 32, 76 32, 76 52 L76 80 L63 86 L63 64 L54 64 L54 86 L38 78 Z" fill="url(#goldGrad)" stroke="#7e5109" stroke-width="1.5"/>
-            <path d="M56 54 L68 54 L68 60 L56 60 Z" fill="#2b0c12"/>
-            <path d="M52 92 L60 86 L68 92" fill="none" stroke="#ffeaa7" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-        </div>
+        <img class="card-img" src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Crown.webp" alt="">
         <div class="game-card-title">Апгрейд</div>
       </div>
 
-      <!-- Коровка -->
       <div class="game-card cow-bg" onclick="showToast('Режим Коровка скоро откроется!')">
-        <div class="card-art">
-          <svg viewBox="0 0 120 120" width="108" height="108">
-            <defs>
-              <linearGradient id="cowBody" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="100%" stop-color="#d6eaf8"/>
-              </linearGradient>
-            </defs>
-            <rect x="18" y="84" width="84" height="18" rx="6" fill="#2c3e50"/>
-            <rect x="28" y="88" width="14" height="10" rx="2" fill="#ecf0f1"/>
-            <rect x="53" y="88" width="14" height="10" rx="2" fill="#ecf0f1"/>
-            <rect x="78" y="88" width="14" height="10" rx="2" fill="#ecf0f1"/>
-            <rect x="36" y="46" width="52" height="36" rx="16" fill="url(#cowBody)"/>
-            <circle cx="52" cy="58" r="8" fill="#2c3e50"/>
-            <circle cx="74" cy="66" r="7" fill="#2c3e50"/>
-            <rect x="42" y="76" width="8" height="14" rx="4" fill="#d6eaf8"/>
-            <rect x="72" y="76" width="8" height="14" rx="4" fill="#d6eaf8"/>
-            <rect x="24" y="34" width="34" height="30" rx="13" fill="url(#cowBody)"/>
-            <ellipse cx="38" cy="56" rx="13" ry="9" fill="#f5b7b1"/>
-            <circle cx="33" cy="56" r="2" fill="#78281f"/>
-            <circle cx="43" cy="56" r="2" fill="#78281f"/>
-            <circle cx="32" cy="44" r="3" fill="#1c2833"/>
-            <circle cx="46" cy="44" r="3" fill="#1c2833"/>
-            <path d="M28 34 L24 25 L34 31 Z" fill="#f5b041"/>
-            <path d="M52 34 L56 25 L46 31 Z" fill="#f5b041"/>
-          </svg>
-        </div>
+        <img class="card-img" src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Animals%20and%20Nature/Cow%20Face.webp" alt="">
         <div class="game-card-title">Коровка</div>
       </div>
 
-      <!-- Ракетка -->
       <div class="game-card rocket-bg" onclick="showToast('Режим Ракетка скоро откроется!')">
-        <div class="card-art">
-          <svg viewBox="0 0 120 120" width="108" height="108">
-            <defs>
-              <linearGradient id="rocketGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#f9e79f"/>
-                <stop offset="50%" stop-color="#f1c40f"/>
-                <stop offset="100%" stop-color="#d68910"/>
-              </linearGradient>
-              <linearGradient id="flameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ff5733"/>
-                <stop offset="100%" stop-color="#ffc300"/>
-              </linearGradient>
-            </defs>
-            <path d="M22 96 C26 78, 38 74, 44 82 C50 88, 44 98, 22 96 Z" fill="url(#flameGrad)"/>
-            <g transform="rotate(45 60 60)">
-              <path d="M60 16 C76 34, 78 68, 72 86 L48 86 C42 68, 44 34, 60 16 Z" fill="url(#rocketGold)"/>
-              <path d="M60 16 C68 26, 71 34, 72 40 L48 40 C49 34, 52 26, 60 16 Z" fill="#e74c3c"/>
-              <path d="M48 68 L34 86 L48 84 Z" fill="#e74c3c"/>
-              <path d="M72 68 L86 86 L72 84 Z" fill="#e74c3c"/>
-              <circle cx="60" cy="54" r="9" fill="#3498db" stroke="#ffffff" stroke-width="3"/>
-            </g>
-          </svg>
-        </div>
+        <img class="card-img" src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Travel%20and%20Places/Rocket.webp" alt="">
         <div class="game-card-title">Ракетка</div>
       </div>
 
-      <!-- Кейсы -->
       <div class="game-card cases-bg" onclick="switchTab('cases')">
         <span class="pvp-tag">PvP</span>
-        <div class="card-art">
-          <svg viewBox="0 0 120 120" width="108" height="108">
-            <defs>
-              <linearGradient id="chestRed" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ff6b6b"/>
-                <stop offset="100%" stop-color="#922b21"/>
-              </linearGradient>
-              <linearGradient id="saberGlow" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#3498db"/>
-                <stop offset="100%" stop-color="#a2d9ce"/>
-              </linearGradient>
-            </defs>
-            <rect x="20" y="56" width="44" height="34" rx="7" fill="#34495e" stroke="#5dade2" stroke-width="2"/>
-            <rect x="56" y="60" width="44" height="34" rx="7" fill="url(#chestRed)" stroke="#f1c40f" stroke-width="2"/>
-            <rect x="74" y="70" width="8" height="10" rx="2" fill="#f1c40f"/>
-            <line x1="34" y1="74" x2="76" y2="22" stroke="url(#saberGlow)" stroke-width="7" stroke-linecap="round"/>
-            <line x1="34" y1="74" x2="76" y2="22" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-            <line x1="26" y1="84" x2="36" y2="71" stroke="#bdc3c7" stroke-width="8" stroke-linecap="round"/>
-          </svg>
-        </div>
+        <img class="card-img" src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Crossed%20Swords.webp" alt="">
         <div class="game-card-title">Кейсы</div>
       </div>
 
-      <!-- Кристаллы -->
       <div class="game-card crystal-bg" onclick="showToast('Режим Кристаллы скоро откроется!')">
-        <div class="card-art">
-          <svg viewBox="0 0 120 120" width="108" height="108">
-            <defs>
-              <linearGradient id="gemPink" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ff9ff3"/>
-                <stop offset="50%" stop-color="#e84393"/>
-                <stop offset="100%" stop-color="#6c5ce7"/>
-              </linearGradient>
-            </defs>
-            <polygon points="60,16 90,44 76,96 44,96 30,44" fill="url(#gemPink)" stroke="#ffeaa7" stroke-width="2"/>
-            <polygon points="60,16 76,44 60,96 44,44" fill="rgba(255,255,255,0.22)"/>
-            <polyline points="30,44 60,52 90,44" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
-          </svg>
-        </div>
+        <img class="card-img" src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Gem%20Stone.webp" alt="">
         <div class="game-card-title">Кристаллы</div>
       </div>
 
-      <!-- Авиатор -->
       <div class="game-card plane-bg" onclick="showToast('Режим Авиатор скоро откроется!')">
-        <div class="card-art">
-          <svg viewBox="0 0 120 120" width="108" height="108">
-            <defs>
-              <linearGradient id="planeRed" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ff7675"/>
-                <stop offset="100%" stop-color="#d63031"/>
-              </linearGradient>
-            </defs>
-            <rect x="14" y="54" width="92" height="14" rx="6" fill="url(#planeRed)"/>
-            <circle cx="60" cy="62" r="24" fill="url(#planeRed)" stroke="#ffeaa7" stroke-width="2"/>
-            <ellipse cx="60" cy="62" rx="44" ry="5" fill="rgba(255,255,255,0.35)" transform="rotate(-25 60 62)"/>
-            <circle cx="60" cy="62" r="9" fill="#dfe6e9" stroke="#636e72" stroke-width="2"/>
-          </svg>
-        </div>
+        <img class="card-img" src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Travel%20and%20Places/Small%20Airplane.webp" alt="">
         <div class="game-card-title">Авиатор</div>
       </div>
     </div>
@@ -906,7 +776,7 @@
     </div>
 
     <div class="upgrader-wheel-wrap">
-      <canvas id="wheelCanvas" class="wheel-canvas" width="536" height="536"></canvas>
+      <canvas id="wheelCanvas" class="wheel-canvas" width="528" height="528"></canvas>
 
       <div class="wheel-pointer-orbit" id="pointerOrbit">
         <svg class="wheel-pointer" viewBox="0 0 24 32">
@@ -927,7 +797,7 @@
 
     <div class="upgrader-controls">
       <div class="bet-input-row">
-        <span style="color:#f5b041;font-weight:900;margin-right:4px;">★</span>
+        <span style="color:#f5b041;font-weight:900;">★</span>
         <input type="number" id="betInput" value="100" min="1" oninput="updateUpgraderUI()">
         <div class="quick-bet-btns">
           <button class="q-btn" onclick="setBetFactor(0.5)">½</button>
@@ -962,22 +832,22 @@
     <h2 class="section-title">Кейсы</h2>
     <div class="games-grid">
       <div class="case-card" onclick="openCase('Стартовый', 150)">
-        <div style="font-size:48px;">🎁</div>
+        <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Wrapped%20Gift.webp" width="56" height="56" alt="">
         <div style="font-weight:800;margin-top:6px;">Стартовый</div>
         <div class="case-price">★ 150</div>
       </div>
       <div class="case-card" onclick="openCase('Неоновый', 500)">
-        <div style="font-size:48px;">💎</div>
+        <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Gem%20Stone.webp" width="56" height="56" alt="">
         <div style="font-weight:800;margin-top:6px;">Неоновый</div>
         <div class="case-price">★ 500</div>
       </div>
       <div class="case-card" onclick="openCase('Золотой', 1500)">
-        <div style="font-size:48px;">👑</div>
+        <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Crown.webp" width="56" height="56" alt="">
         <div style="font-weight:800;margin-top:6px;">Золотой</div>
         <div class="case-price">★ 1 500</div>
       </div>
       <div class="case-card" onclick="openCase('Космический', 5000)">
-        <div style="font-size:48px;">🚀</div>
+        <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Travel%20and%20Places/Rocket.webp" width="56" height="56" alt="">
         <div style="font-weight:800;margin-top:6px;">Космический</div>
         <div class="case-price">★ 5 000</div>
       </div>
@@ -1030,7 +900,7 @@
     <button class="nav-btn" id="nav-bonuses" onclick="switchTab('bonuses')">Бонусы</button>
   </nav>
 
-  <!-- Topup Modal (Stars & Gifts ONLY, no domain required) -->
+  <!-- Topup Modal -->
   <div class="modal-backdrop" id="topupModal" onclick="if(event.target===this)closeTopup()">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1086,12 +956,10 @@
     }
   }
 
-  // Test balance: 50 000 Stars
   let balance = 50000;
   let currentMultiplier = 2;
   let isSpinning = false;
   let currentRotation = 0;
-  let selectedPayMethod = 'stars';
 
   function formatNum(num) {
     return Math.floor(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
@@ -1123,19 +991,17 @@
     updateUpgraderUI();
   }
 
-  // Upgrader Canvas Drawing
   function drawWheel() {
     const canvas = document.getElementById('wheelCanvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     const cx = canvas.width / 2;
     const cy = canvas.height / 2;
-    const outerR = 248;
-    const trackR = 212;
+    const outerR = 244;
+    const trackR = 208;
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Outer dark bezel
     ctx.beginPath();
     ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
     ctx.fillStyle = '#181b2c';
@@ -1144,7 +1010,6 @@
     ctx.strokeStyle = 'rgba(255,255,255,0.08)';
     ctx.stroke();
 
-    // Tick marks around ring
     const ticks = 60;
     for (let i = 0; i < ticks; i++) {
       const ang = (i / ticks) * Math.PI * 2;
@@ -1158,14 +1023,12 @@
       ctx.stroke();
     }
 
-    // Track background ring
     ctx.beginPath();
     ctx.arc(cx, cy, trackR, 0, Math.PI * 2);
     ctx.strokeStyle = '#232840';
     ctx.lineWidth = 22;
     ctx.stroke();
 
-    // Win zone arc centered at top (-90 deg)
     const chance = Math.min(0.95, 1 / currentMultiplier);
     const sweep = chance * Math.PI * 2;
     const startAngle = -Math.PI / 2 - sweep / 2;
@@ -1178,7 +1041,6 @@
     ctx.lineCap = 'butt';
     ctx.stroke();
 
-    // Inner glowing rim of win zone
     ctx.beginPath();
     ctx.arc(cx, cy, trackR - 11, startAngle, endAngle);
     ctx.strokeStyle = '#a29bfe';
@@ -1238,7 +1100,6 @@
     const chance = 1 / currentMultiplier;
     const isWin = Math.random() < chance;
 
-    // Pointer starts at bottom (180 deg from top). Top win zone is around 180 deg rotation.
     const halfZoneDeg = (chance * 360) / 2;
     let targetOffsetDeg;
     if (isWin) {
@@ -1272,7 +1133,6 @@
     }, 3300);
   }
 
-  // Cases & Rewards
   function openCase(name, price) {
     if (balance < price) {
       showToast('Недостаточно звёзд');
@@ -1295,7 +1155,6 @@
     showToast(`Начислено +${formatNum(amount)} ★`);
   }
 
-  // Topup Modal Logic (Direct Telegram WebApp sendData - No Domain Needed)
   function openTopup() {
     document.getElementById('topupModal').classList.add('open');
   }
@@ -1305,7 +1164,6 @@
   }
 
   function selectPayMethod(method) {
-    selectedPayMethod = method;
     document.getElementById('method-stars').classList.toggle('active', method === 'stars');
     document.getElementById('method-gift').classList.toggle('active', method === 'gift');
     document.getElementById('starsControls').style.display = method === 'stars' ? 'block' : 'none';
@@ -1321,20 +1179,24 @@
   function submitTopup() {
     const amount = Math.max(1, Math.floor(Number(document.getElementById('topupAmountInput').value) || 50));
     if (tg && tg.sendData) {
-      tg.sendData(JSON.stringify({ action: 'buy_stars', amount: amount }));
-      closeTopup();
-    } else {
-      showToast('Открой StarUP через кнопку в боте Telegram для оплаты');
+      try {
+        tg.sendData(JSON.stringify({ action: 'buy_stars', amount: amount }));
+        closeTopup();
+        return;
+      } catch (e) {}
     }
+    showToast('Запусти игру через кнопку «🎮 Играть в StarUP» внизу чата');
   }
 
   function submitGiftTopup() {
     if (tg && tg.sendData) {
-      tg.sendData(JSON.stringify({ action: 'gift_topup' }));
-      closeTopup();
-    } else {
-      showToast('Открой StarUP через бота Telegram');
+      try {
+        tg.sendData(JSON.stringify({ action: 'gift_topup' }));
+        closeTopup();
+        return;
+      } catch (e) {}
     }
+    showToast('Запусти игру через кнопку «🎮 Играть в StarUP» внизу чата');
   }
 
   updateBalanceUI();

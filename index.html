@@ -4,846 +4,149 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>StarUP</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0b0e14;
-      --card: #141923;
-      --card-2: #1b2230;
-      --border: #263042;
-      --text: #f3f6fc;
-      --muted: #8b97ad;
-      --accent: #3b82f6;
-      --accent-2: #60a5fa;
-      --gold: #fbbf24;
-      --green: #22c55e;
-      --red: #ef4444;
+      --bg: var(--tg-theme-bg-color, #111318);
+      --secondary-bg: var(--tg-theme-secondary-bg-color, #1b1f27);
+      --text: var(--tg-theme-text-color, #f5f7fa);
+      --hint: var(--tg-theme-hint-color, #9aa4b2);
+      --btn: var(--tg-theme-button-color, #2aabee);
+      --btn-text: var(--tg-theme-button-text-color, #ffffff);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
+      padding: 16px;
       min-height: 100vh;
-      padding-bottom: 84px;
     }
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      background: rgba(11, 14, 20, 0.94);
-      border-bottom: 1px solid var(--border);
-    }
-    .brand {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      cursor: pointer;
-    }
-    .brand span { color: var(--gold); }
-    .balance-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 5px 6px 5px 12px;
-      font-weight: 700;
-      font-size: 14px;
-    }
-    .star { color: var(--gold); }
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      color: #fff;
-      background: var(--accent);
-    }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-sm { padding: 6px 10px; font-size: 13px; border-radius: 8px; }
-    .btn-secondary { background: var(--card-2); border: 1px solid var(--border); color: var(--text); }
-    .btn-green { background: var(--green); color: #06210f; }
-    .btn-red { background: var(--red); }
-    .container { max-width: 520px; margin: 0 auto; padding: 16px; }
-    h1 { font-size: 20px; margin-bottom: 12px; }
-    .section { display: none; }
-    .section.active { display: block; }
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .game-card {
-      position: relative;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 14px;
-      min-height: 112px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-    }
-    .game-card.disabled { opacity: 0.65; cursor: default; }
-    .badge {
-      align-self: flex-start;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--card-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-    .game-title { font-size: 17px; font-weight: 800; margin-top: 12px; }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
+
+    .card {
+      background: var(--secondary-bg);
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 12px;
     }
-    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .back-btn { margin-bottom: 12px; }
-    .wheel-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 18px 0;
+
+    .title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
-    .wheel {
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      border: 6px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: conic-gradient(var(--green) 0deg 180deg, var(--card-2) 180deg 360deg);
-      padding: 16px;
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--hint);
+      line-height: 1.4;
     }
-    .wheel-inner {
-      width: 146px;
-      height: 146px;
-      border-radius: 50%;
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .item {
       background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-    }
-    .wheel-mult { font-size: 28px; font-weight: 900; }
-    .wheel-status { font-size: 12px; color: var(--muted); padding: 0 8px; }
-    .input-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 8px 12px;
-      margin: 10px 0;
-    }
-    .input-wrap input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      font-size: 16px;
-      font-weight: 700;
-      outline: none;
-    }
-    .chip {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .mines-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
       gap: 8px;
-      margin: 14px 0;
     }
-    .mine-cell {
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 20px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+
+    .item-name {
+      font-size: 15px;
+      font-weight: 600;
     }
-    .mine-cell.safe { background: rgba(34, 197, 94, 0.2); border-color: var(--green); color: var(--green); }
-    .mine-cell.boom { background: rgba(239, 68, 68, 0.25); border-color: var(--red); color: var(--red); }
-    .mine-cell.reveal-mine { opacity: 0.65; }
-    .list-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .list-item h4 { font-size: 15px; margin-bottom: 4px; }
-    .muted { color: var(--muted); font-size: 13px; }
-    .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 66px;
-      background: rgba(11, 14, 20, 0.97);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      z-index: 30;
-    }
-    .nav-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
+
+    .item-price {
       font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      color: var(--hint);
     }
-    .nav-btn.active { color: var(--accent-2); }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
+
+    button {
       width: 100%;
-      max-width: 520px;
-      background: var(--card);
-      border-top: 1px solid var(--border);
-      border-radius: 18px 18px 0 0;
-      padding: 18px 16px 24px;
-    }
-    .toast {
-      position: fixed;
-      top: 66px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 14px;
+      border: none;
       border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 60;
-      display: none;
-      max-width: 90vw;
-      text-align: center;
+      padding: 10px 12px;
+      background: var(--btn);
+      color: var(--btn-text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .toast.show { display: block; }
+
+    button:active {
+      opacity: 0.85;
+    }
+
+    .status {
+      font-size: 13px;
+      color: var(--hint);
+      margin-top: 8px;
+      min-height: 18px;
+    }
   </style>
 </head>
 <body>
-  <header class="header">
-    <div class="brand" onclick="openProfile()">Star <span>UP</span></div>
-    <div class="balance-box">
-      <span class="star">★</span>
-      <span id="balanceText">50 000</span>
-      <button class="btn btn-sm" onclick="openModal('depositModal')">Пополнить</button>
-    </div>
-  </header>
-
-  <main class="container">
-    <section id="sec-games" class="section active">
-      <h1>Игры</h1>
-      <div class="games-grid">
-        <div class="game-card" onclick="openGame('upgrade')">
-          <span class="badge">Активно</span>
-          <div class="game-title">Апгрейд</div>
-        </div>
-        <div class="game-card" onclick="openGame('mines')">
-          <span class="badge">Активно</span>
-          <div class="game-title">Мины</div>
-        </div>
-        <div class="game-card disabled">
-          <span class="badge">Скоро</span>
-          <div class="game-title">Коровка</div>
-        </div>
-        <div class="game-card disabled">
-          <span class="badge">Скоро</span>
-          <div class="game-title">Ракетка</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="sec-upgrade" class="section">
-      <button class="btn btn-secondary btn-sm back-btn" onclick="switchTab('games')">← Назад</button>
-      <div class="panel">
-        <div class="wheel-wrap">
-          <div class="wheel" id="upgradeWheel">
-            <div class="wheel-inner">
-              <div class="wheel-mult" id="upgradeMultLabel">×2</div>
-              <div class="wheel-status" id="upgradeStatus">Нажми для старта</div>
-            </div>
-          </div>
-          <div style="margin-top: 12px; font-size: 14px;">
-            Шанс <strong id="upgradeChanceLabel">50.00 %</strong>
-          </div>
-        </div>
-
-        <div class="input-wrap">
-          <span class="star">★</span>
-          <input type="number" id="upgradeBet" min="1" value="50" oninput="updateUpgradeUI()" />
-        </div>
-
-        <div class="row" style="margin-bottom: 10px;">
-          <button class="chip" onclick="adjustBet('upgradeBet', 0.5)">½</button>
-          <button class="chip" onclick="adjustBet('upgradeBet', 2)">×2</button>
-          <button class="chip" onclick="setMaxBet('upgradeBet')">MAX</button>
-        </div>
-
-        <div class="row" id="upgradeMultButtons" style="margin-bottom: 12px;">
-          <button class="chip active" onclick="setUpgradeMult(2, this)">×2</button>
-          <button class="chip" onclick="setUpgradeMult(3, this)">×3</button>
-          <button class="chip" onclick="setUpgradeMult(4, this)">×4</button>
-          <button class="chip" onclick="setUpgradeMult(8, this)">×8</button>
-          <button class="chip" onclick="setUpgradeMult(10, this)">×10</button>
-        </div>
-
-        <div class="between" style="margin-bottom: 12px; font-size: 14px;">
-          <span class="muted">Возможный выигрыш</span>
-          <strong><span id="upgradeWinLabel">100</span> <span class="star">★</span></strong>
-        </div>
-
-        <button class="btn" style="width: 100%;" id="upgradePlayBtn" onclick="playUpgrade()">Улучшить</button>
-      </div>
-    </section>
-
-    <section id="sec-mines" class="section">
-      <button class="btn btn-secondary btn-sm back-btn" onclick="switchTab('games')">← Назад</button>
-      <div class="panel">
-        <div class="between" style="margin-bottom: 8px;">
-          <strong>Мины</strong>
-          <span class="muted">Множитель: <strong id="minesMultLabel" style="color: var(--text);">×1.00</strong></span>
-        </div>
-
-        <div class="input-wrap">
-          <span class="star">★</span>
-          <input type="number" id="minesBet" min="1" value="50" />
-        </div>
-
-        <div class="row" style="margin-bottom: 10px;">
-          <button class="chip" onclick="adjustBet('minesBet', 0.5)">½</button>
-          <button class="chip" onclick="adjustBet('minesBet', 2)">×2</button>
-          <button class="chip" onclick="setMaxBet('minesBet')">MAX</button>
-        </div>
-
-        <div class="row" id="minesCountButtons" style="margin-bottom: 8px;">
-          <span class="muted">Мины:</span>
-          <button class="chip active" onclick="setMinesCount(3, this)">3</button>
-          <button class="chip" onclick="setMinesCount(5, this)">5</button>
-          <button class="chip" onclick="setMinesCount(10, this)">10</button>
-          <button class="chip" onclick="setMinesCount(15, this)">15</button>
-        </div>
-
-        <div class="mines-grid" id="minesGrid"></div>
-
-        <button class="btn" style="width: 100%;" id="minesActionBtn" onclick="handleMinesAction()">Начать игру</button>
-      </div>
-    </section>
-
-    <section id="sec-tasks" class="section">
-      <h1>Задания</h1>
-      <div class="list-item">
-        <div>
-          <h4>Подписаться на канал StarUP</h4>
-          <div class="muted">Награда: +2 ★</div>
-        </div>
-        <button class="btn btn-sm" id="taskSubBtn" onclick="claimSubTask()">Забрать</button>
-      </div>
-      <div class="list-item">
-        <div>
-          <h4>Сыграть 3 раза в Апгрейд</h4>
-          <div class="muted">Награда: +5 ★ (<span id="upgradeCountText">0</span>/3)</div>
-        </div>
-        <button class="btn btn-sm" id="taskPlayBtn" onclick="claimPlayTask()">Забрать</button>
-      </div>
-    </section>
-
-    <section id="sec-bonuses" class="section">
-      <h1>Бонусы</h1>
-      <div class="list-item">
-        <div>
-          <h4>Ежедневный бонус</h4>
-          <div class="muted">Награда: +5 ★ каждые 24 часа</div>
-        </div>
-        <button class="btn btn-sm" id="dailyBonusBtn" onclick="claimDailyBonus()">Забрать</button>
-      </div>
-      <div class="list-item">
-        <div>
-          <h4>Бонус за пополнение Stars</h4>
-          <div class="muted">+5% к каждому депозиту</div>
-        </div>
-        <button class="btn btn-sm" onclick="openModal('depositModal')">Пополнить</button>
-      </div>
-    </section>
-
-    <section id="sec-profile" class="section">
-      <h1>Профиль</h1>
-      <div class="panel">
-        <div style="font-size: 16px; font-weight: 800; margin-bottom: 4px;" id="profileName">Игрок StarUP</div>
-        <div class="muted" id="profileId" style="margin-bottom: 14px;">ID: —</div>
-        <div class="muted">Текущий баланс</div>
-        <div style="font-size: 24px; font-weight: 900; margin: 4px 0 14px;">
-          <strong id="profileBalance">★ 50 000</strong>
-        </div>
-        <div class="row">
-          <button class="btn" style="flex: 1;" onclick="openModal('depositModal')">Пополнить</button>
-          <button class="btn btn-secondary" style="flex: 1;" onclick="openModal('withdrawModal')">Вывести</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn active" id="nav-games" onclick="switchTab('games')">Игры</button>
-    <button class="nav-btn" id="nav-tasks" onclick="switchTab('tasks')">Задания</button>
-    <button class="nav-btn" id="nav-bonuses" onclick="switchTab('bonuses')">Бонусы</button>
-  </nav>
-
-  <div class="modal-backdrop" id="depositModal">
-    <div class="modal">
-      <div class="between" style="margin-bottom: 12px;">
-        <h3>Пополнение баланса</h3>
-        <button class="btn btn-secondary btn-sm" onclick="closeModal('depositModal')">✕</button>
-      </div>
-      <div class="row" style="margin-bottom: 12px;">
-        <button class="chip active" id="depTabStars" onclick="switchDepositTab('stars')">Telegram Stars ★</button>
-        <button class="chip" id="depTabGifts" onclick="switchDepositTab('gifts')">Подарками</button>
-      </div>
-      <div id="depStarsPane">
-        <div class="row" style="margin-bottom: 8px;">
-          <button class="chip" onclick="setDepositAmount(50)">50 ★</button>
-          <button class="chip" onclick="setDepositAmount(100)">100 ★</button>
-          <button class="chip" onclick="setDepositAmount(250)">250 ★</button>
-          <button class="chip" onclick="setDepositAmount(500)">500 ★</button>
-          <button class="chip" onclick="setDepositAmount(1000)">1 000 ★</button>
-          <button class="chip" onclick="setDepositAmount(2500)">2 500 ★</button>
-        </div>
-        <div class="input-wrap">
-          <span class="star">★</span>
-          <input type="number" id="depositInput" min="1" value="50" />
-        </div>
-        <button class="btn" style="width: 100%;" onclick="submitDeposit()">Оплатить через Stars</button>
-      </div>
-      <div id="depGiftsPane" style="display: none;">
-        <h4 style="margin-bottom: 6px;">Пополнение Telegram Подарками</h4>
-        <p class="muted" style="margin-bottom: 12px;">
-          Отправьте любой NFT или обычный подарок в бота <strong>@starup_gifts_bot</strong> — звёзды зачислятся по курсу подарка.
-        </p>
-        <a class="btn" style="display: block; text-align: center; text-decoration: none;" href="https://t.me/starup_gifts_bot" target="_blank" rel="noopener">Перейти в @starup_gifts_bot</a>
-      </div>
-    </div>
+  <div class="card">
+    <div class="title">StarUP</div>
+    <div class="subtitle" id="user-greeting">Загрузка профиля Telegram...</div>
   </div>
 
-  <div class="modal-backdrop" id="withdrawModal">
-    <div class="modal">
-      <div class="between" style="margin-bottom: 12px;">
-        <h3>Вывод звёзд</h3>
-        <button class="btn btn-secondary btn-sm" onclick="closeModal('withdrawModal')">✕</button>
+  <div class="card">
+    <div class="item-name">Доступные действия</div>
+    <div class="grid">
+      <div class="item">
+        <div class="item-name">Подарок #1</div>
+        <div class="item-price">25 Stars</div>
+        <button type="button" onclick="sendAction('gift_1', 25)">Выбрать</button>
       </div>
-      <p class="muted" style="margin-bottom: 10px;">
-        Минимальная сумма вывода — <strong>500 ★</strong>. Вывод осуществляется подарками или звёздами через бота.
-      </p>
-      <div class="input-wrap">
-        <span class="star">★</span>
-        <input type="number" id="withdrawInput" min="500" value="500" />
+      <div class="item">
+        <div class="item-name">Подарок #2</div>
+        <div class="item-price">50 Stars</div>
+        <button type="button" onclick="sendAction('gift_2', 50)">Выбрать</button>
       </div>
-      <button class="btn" style="width: 100%;" onclick="submitWithdraw()">Создать заявку на вывод</button>
     </div>
+    <div class="status" id="status"></div>
   </div>
-
-  <div class="toast" id="toast"></div>
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    const greeting = document.getElementById("user-greeting");
+    const statusEl = document.getElementById("status");
+
     if (tg) {
       tg.ready();
       tg.expand();
-    }
-
-    const STORAGE_KEY = "starup_state_v1";
-    const BOT_USERNAME = "starup_gifts_bot";
-    const HIDDEN_SHIFT = 0.05;
-
-    const defaultState = {
-      balance: 50000,
-      upgradePlays: 0,
-      subClaimed: false,
-      playClaimed: false,
-      lastDaily: 0
-    };
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { ...defaultState };
-        return { ...defaultState, ...JSON.parse(raw) };
-      } catch (e) {
-        return { ...defaultState };
-      }
-    }
-
-    const state = loadState();
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderHeader();
-    }
-
-    function fmt(num) {
-      return Math.floor(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
-    }
-
-    function adjustProbability(baseProb) {
-      return Math.max(0, Math.min(1, baseProb - HIDDEN_SHIFT));
-    }
-
-    function renderHeader() {
-      document.getElementById("balanceText").textContent = fmt(state.balance);
-      document.getElementById("profileBalance").textContent = "★ " + fmt(state.balance);
-      document.getElementById("upgradeCountText").textContent = Math.min(3, state.upgradePlays);
-      document.getElementById("taskSubBtn").disabled = state.subClaimed;
-      document.getElementById("taskSubBtn").textContent = state.subClaimed ? "Получено" : "Забрать";
-      document.getElementById("taskPlayBtn").disabled = state.playClaimed || state.upgradePlays < 3;
-      document.getElementById("taskPlayBtn").textContent = state.playClaimed ? "Получено" : "Забрать";
-      const dailyReady = Date.now() - state.lastDaily >= 86400000;
-      document.getElementById("dailyBonusBtn").disabled = !dailyReady;
-      document.getElementById("dailyBonusBtn").textContent = dailyReady ? "Забрать" : "Ожидание";
-    }
-
-    function switchTab(tab) {
-      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-      document.getElementById("sec-" + tab).classList.add("active");
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      const nav = document.getElementById("nav-" + tab);
-      if (nav) nav.classList.add("active");
-    }
-
-    function openGame(game) {
-      switchTab(game);
-      if (game === "mines") renderMinesGrid();
-    }
-
-    function openProfile() {
-      switchTab("profile");
-    }
-
-    function openModal(id) {
-      document.getElementById(id).classList.add("open");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    function switchDepositTab(tab) {
-      document.getElementById("depTabStars").classList.toggle("active", tab === "stars");
-      document.getElementById("depTabGifts").classList.toggle("active", tab === "gifts");
-      document.getElementById("depStarsPane").style.display = tab === "stars" ? "block" : "none";
-      document.getElementById("depGiftsPane").style.display = tab === "gifts" ? "block" : "none";
-    }
-
-    function setDepositAmount(val) {
-      document.getElementById("depositInput").value = val;
-    }
-
-    function openBotLink(param) {
-      const url = "https://t.me/" + BOT_USERNAME + "?start=" + param;
-      if (tg && tg.openTelegramLink) {
-        tg.openTelegramLink(url);
+      const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (user) {
+        const label = user.username ? `@${user.username}` : user.first_name;
+        greeting.textContent = `Привет, ${label} (ID: ${user.id})`;
       } else {
-        window.open(url, "_blank");
+        greeting.textContent = "Открой страницу внутри Telegram, чтобы подтянулся профиль.";
       }
+    } else {
+      greeting.textContent = "Открой страницу внутри Telegram, чтобы подтянулся профиль.";
     }
 
-    function submitDeposit() {
-      const amount = Math.floor(Number(document.getElementById("depositInput").value) || 0);
-      if (amount < 1) return showToast("Введите корректную сумму");
-      openBotLink("pay_" + amount);
-      closeModal("depositModal");
-    }
-
-    function submitWithdraw() {
-      const amount = Math.floor(Number(document.getElementById("withdrawInput").value) || 0);
-      if (amount < 500) return showToast("Минимальная сумма вывода — 500 ★");
-      if (amount > state.balance) return showToast("Недостаточно звёзд на балансе");
-      state.balance -= amount;
-      saveState();
-      openBotLink("withdraw_" + amount);
-      closeModal("withdrawModal");
-    }
-
-    function adjustBet(inputId, factor) {
-      const el = document.getElementById(inputId);
-      const next = Math.max(1, Math.floor((Number(el.value) || 1) * factor));
-      el.value = Math.min(next, Math.max(1, state.balance));
-      if (inputId === "upgradeBet") updateUpgradeUI();
-    }
-
-    function setMaxBet(inputId) {
-      const el = document.getElementById(inputId);
-      el.value = Math.max(1, state.balance);
-      if (inputId === "upgradeBet") updateUpgradeUI();
-    }
-
-    let upgradeMult = 2;
-
-    function setUpgradeMult(mult, btn) {
-      upgradeMult = mult;
-      document.querySelectorAll("#upgradeMultButtons .chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      updateUpgradeUI();
-    }
-
-    function updateUpgradeUI() {
-      const bet = Math.max(0, Math.floor(Number(document.getElementById("upgradeBet").value) || 0));
-      const shownChance = 100 / upgradeMult;
-      const deg = (shownChance / 100) * 360;
-      document.getElementById("upgradeMultLabel").textContent = "×" + upgradeMult;
-      document.getElementById("upgradeChanceLabel").textContent = shownChance.toFixed(2) + " %";
-      document.getElementById("upgradeWinLabel").textContent = fmt(bet * upgradeMult);
-      document.getElementById("upgradeWheel").style.background =
-        `conic-gradient(var(--green) 0deg ${deg}deg, var(--card-2) ${deg}deg 360deg)`;
-    }
-
-    function playUpgrade() {
-      const bet = Math.floor(Number(document.getElementById("upgradeBet").value) || 0);
-      if (bet < 1) return showToast("Введите ставку");
-      if (bet > state.balance) return showToast("Недостаточно звёзд");
-
-      state.balance -= bet;
-      state.upgradePlays += 1;
-      const winProb = adjustProbability(1 / upgradeMult);
-      const won = Math.random() < winProb;
-
-      if (won) {
-        const prize = bet * upgradeMult;
-        state.balance += prize;
-        document.getElementById("upgradeStatus").textContent = "Победа +" + fmt(prize) + " ★";
+    function sendAction(itemId, stars) {
+      const payload = JSON.stringify({ action: "select_gift", item_id: itemId, stars });
+      if (tg && tg.initData) {
+        tg.sendData(payload);
       } else {
-        document.getElementById("upgradeStatus").textContent = "Не повезло";
-      }
-      saveState();
-    }
-
-    const GRID_SIZE = 25;
-    let minesCount = 3;
-    let minesActive = false;
-    let minesBetAmount = 0;
-    let openedSafe = new Set();
-    let minePositions = new Set();
-    let minesEnded = false;
-
-    function setMinesCount(count, btn) {
-      if (minesActive) return;
-      minesCount = count;
-      document.querySelectorAll("#minesCountButtons .chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      renderMinesGrid();
-    }
-
-    function calcMinesMult(opened, mines) {
-      if (opened === 0) return 1;
-      let fairProb = 1;
-      for (let i = 0; i < opened; i++) {
-        fairProb *= (GRID_SIZE - mines - i) / (GRID_SIZE - i);
-      }
-      return Math.max(1, Number((1 / fairProb).toFixed(2)));
-    }
-
-    function renderMinesGrid() {
-      const grid = document.getElementById("minesGrid");
-      grid.innerHTML = "";
-      for (let i = 0; i < GRID_SIZE; i++) {
-        const btn = document.createElement("button");
-        btn.className = "mine-cell";
-        if (openedSafe.has(i)) {
-          btn.classList.add("safe");
-          btn.textContent = "★";
-        } else if (minesEnded && minePositions.has(i)) {
-          btn.classList.add("boom");
-          btn.textContent = "✕";
-        } else {
-          btn.textContent = "";
-        }
-        btn.onclick = () => clickMineCell(i);
-        grid.appendChild(btn);
-      }
-      const mult = calcMinesMult(openedSafe.size, minesCount);
-      document.getElementById("minesMultLabel").textContent = "×" + mult.toFixed(2);
-      const actionBtn = document.getElementById("minesActionBtn");
-      if (minesActive) {
-        const payout = Math.floor(minesBetAmount * mult);
-        actionBtn.textContent = openedSafe.size > 0 ? `Забрать ${fmt(payout)} ★` : "Выберите клетку";
-        actionBtn.disabled = openedSafe.size === 0;
-        actionBtn.className = "btn btn-green";
-      } else {
-        actionBtn.textContent = "Начать игру";
-        actionBtn.disabled = false;
-        actionBtn.className = "btn";
+        statusEl.textContent = `Тестовый режим (вне Telegram): ${payload}`;
       }
     }
-
-    function handleMinesAction() {
-      if (minesActive) {
-        if (openedSafe.size === 0) return;
-        const mult = calcMinesMult(openedSafe.size, minesCount);
-        const payout = Math.floor(minesBetAmount * mult);
-        state.balance += payout;
-        minesActive = false;
-        minesEnded = true;
-        fillRemainingMines();
-        saveState();
-        renderMinesGrid();
-        showToast("Вы забрали " + fmt(payout) + " ★");
-        return;
-      }
-
-      const bet = Math.floor(Number(document.getElementById("minesBet").value) || 0);
-      if (bet < 1) return showToast("Введите ставку");
-      if (bet > state.balance) return showToast("Недостаточно звёзд");
-
-      state.balance -= bet;
-      minesBetAmount = bet;
-      minesActive = true;
-      minesEnded = false;
-      openedSafe = new Set();
-      minePositions = new Set();
-      saveState();
-      renderMinesGrid();
-    }
-
-    function fillRemainingMines() {
-      const candidates = [];
-      for (let i = 0; i < GRID_SIZE; i++) {
-        if (!openedSafe.has(i) && !minePositions.has(i)) candidates.push(i);
-      }
-      while (minePositions.size < minesCount && candidates.length > 0) {
-        const idx = Math.floor(Math.random() * candidates.length);
-        minePositions.add(candidates.splice(idx, 1)[0]);
-      }
-    }
-
-    function clickMineCell(index) {
-      if (!minesActive || openedSafe.has(index)) return;
-      const remaining = GRID_SIZE - openedSafe.size;
-      const baseSafeProb = (remaining - minesCount) / remaining;
-      const safeProb = adjustProbability(baseSafeProb);
-      const isSafe = Math.random() < safeProb;
-
-      if (isSafe) {
-        openedSafe.add(index);
-        if (openedSafe.size === GRID_SIZE - minesCount) {
-          const mult = calcMinesMult(openedSafe.size, minesCount);
-          const payout = Math.floor(minesBetAmount * mult);
-          state.balance += payout;
-          minesActive = false;
-          minesEnded = true;
-          fillRemainingMines();
-          saveState();
-          showToast("Поле очищено! +" + fmt(payout) + " ★");
-        }
-      } else {
-        minePositions.add(index);
-        minesActive = false;
-        minesEnded = true;
-        fillRemainingMines();
-        showToast("Попалась мина");
-      }
-      renderMinesGrid();
-    }
-
-    function claimSubTask() {
-      if (state.subClaimed) return;
-      state.subClaimed = true;
-      state.balance += 2;
-      saveState();
-      showToast("+2 ★ начислено");
-    }
-
-    function claimPlayTask() {
-      if (state.playClaimed || state.upgradePlays < 3) return;
-      state.playClaimed = true;
-      state.balance += 5;
-      saveState();
-      showToast("+5 ★ начислено");
-    }
-
-    function claimDailyBonus() {
-      if (Date.now() - state.lastDaily < 86400000) return;
-      state.lastDaily = Date.now();
-      state.balance += 5;
-      saveState();
-      showToast("Ежедневный бонус +5 ★");
-    }
-
-    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
-      const u = tg.initDataUnsafe.user;
-      const name = [u.first_name, u.last_name].filter(Boolean).join(" ") || "Игрок StarUP";
-      document.getElementById("profileName").textContent = name;
-      document.getElementById("profileId").textContent = "ID: " + u.id;
-    }
-
-    const params = new URLSearchParams(window.location.search);
-    const paid = Math.floor(Number(params.get("paid")) || 0);
-    if (paid > 0) {
-      const bonus = Math.floor(paid * 0.05);
-      state.balance += paid + bonus;
-      saveState();
-      showToast(`Зачислено ${fmt(paid + bonus)} ★`);
-      window.history.replaceState({}, "", window.location.pathname);
-    }
-
-    updateUpgradeUI();
-    renderMinesGrid();
-    renderHeader();
   </script>
 </body>
 </html>

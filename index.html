@@ -1,152 +1,334 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>StarUP</title>
-  <style>
-    :root {
-      --bg: var(--tg-theme-bg-color, #111318);
-      --secondary-bg: var(--tg-theme-secondary-bg-color, #1b1f27);
-      --text: var(--tg-theme-text-color, #f5f7fa);
-      --hint: var(--tg-theme-hint-color, #9aa4b2);
-      --btn: var(--tg-theme-button-color, #2aabee);
-      --btn-text: var(--tg-theme-button-text-color, #ffffff);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>StarUP — Апгрейдер</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --border: #30363d;
+    --accent: #7c3aed;
+    --accent-hover: #6d28d9;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --text: #f0f6fc;
+    --muted: #8b949e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 14px; padding-bottom: 40px; }
+  .header { display: flex; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; margin-bottom: 14px; }
+  .logo { font-size: 18px; font-weight: 800; background: linear-gradient(90deg, #a78bfa, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .balance-box { display: flex; align-items: center; gap: 8px; }
+  .balance-val { font-size: 16px; font-weight: 700; color: var(--gold); }
+  .btn-sm { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .btn-out { background: #21262d; color: var(--muted); border: 1px solid var(--border); }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  .wheel-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; text-align: center; margin-bottom: 14px; position: relative; }
+  .wheel-wrap { position: relative; width: 210px; height: 210px; margin: 0 auto 14px; }
+  svg.wheel { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .wheel-bg { fill: none; stroke: #21262d; stroke-width: 16; }
+  .wheel-chance { fill: none; stroke: var(--green); stroke-width: 16; stroke-linecap: round; transition: stroke-dasharray 0.3s ease; }
+  .pointer-orbit { position: absolute; inset: 0; pointer-events: none; transition: transform 3.2s cubic-bezier(0.15, 0.85, 0.2, 1); }
+  .pointer { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 16px solid #fff; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8)); }
+  .wheel-center { position: absolute; inset: 28px; border-radius: 50%; background: #0d1117; border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .chance-num { font-size: 28px; font-weight: 800; color: var(--text); }
+  .chance-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .mult-badge { display: inline-block; background: rgba(124,58,237,0.18); color: #c4b5fd; border: 1px solid rgba(124,58,237,0.4); border-radius: 8px; padding: 3px 10px; font-size: 12px; font-weight: 700; margin-top: 4px; }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 16px;
-      min-height: 100vh;
-    }
+  .controls { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+  .row-lbl { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .bet-input-wrap { display: flex; gap: 8px; margin-bottom: 10px; }
+  input[type="number"] { flex: 1; background: #0d1117; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; color: var(--text); font-size: 16px; font-weight: 700; outline: none; }
+  .quick-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+  .q-btn { background: #21262d; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 7px 0; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .btn-main { width: 100%; background: linear-gradient(90deg, #7c3aed, #9333ea); color: #fff; border: none; border-radius: 12px; padding: 14px; font-size: 16px; font-weight: 800; cursor: pointer; letter-spacing: 0.4px; }
+  .btn-main:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    .card {
-      background: var(--secondary-bg);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
+  .section-title { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; }
+  .items-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 16px; }
+  .item-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: 0.15s; }
+  .item-card.active { border-color: var(--accent); background: rgba(124,58,237,0.12); }
+  .item-icon { font-size: 26px; }
+  .item-name { font-size: 13px; font-weight: 700; }
+  .item-price { font-size: 12px; color: var(--gold); font-weight: 600; }
 
-    .title {
-      font-size: 22px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
+  .history-list { display: flex; flex-direction: column; gap: 6px; }
+  .hist-row { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .win-tag { color: var(--green); font-weight: 700; }
+  .lose-tag { color: var(--red); font-weight: 700; }
 
-    .subtitle {
-      font-size: 14px;
-      color: var(--hint);
-      line-height: 1.4;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .item {
-      background: var(--bg);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .item-name {
-      font-size: 15px;
-      font-weight: 600;
-    }
-
-    .item-price {
-      font-size: 13px;
-      color: var(--hint);
-    }
-
-    button {
-      width: 100%;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 12px;
-      background: var(--btn);
-      color: var(--btn-text);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    button:active {
-      opacity: 0.85;
-    }
-
-    .status {
-      font-size: 13px;
-      color: var(--hint);
-      margin-top: 8px;
-      min-height: 18px;
-    }
-  </style>
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+  .modal { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; width: 100%; max-width: 360px; }
+  .modal h3 { font-size: 17px; margin-bottom: 6px; }
+  .modal p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .stars-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+  .star-pack { background: #0d1117; border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: center; cursor: pointer; }
+  .star-pack b { display: block; color: var(--gold); font-size: 15px; }
+  .star-pack span { font-size: 12px; color: var(--muted); }
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #21262d; border: 1px solid var(--border); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; display: none; z-index: 100; }
+</style>
 </head>
 <body>
-  <div class="card">
-    <div class="title">StarUP</div>
-    <div class="subtitle" id="user-greeting">Загрузка профиля Telegram...</div>
-  </div>
 
-  <div class="card">
-    <div class="item-name">Доступные действия</div>
-    <div class="grid">
-      <div class="item">
-        <div class="item-name">Подарок #1</div>
-        <div class="item-price">25 Stars</div>
-        <button type="button" onclick="sendAction('gift_1', 25)">Выбрать</button>
-      </div>
-      <div class="item">
-        <div class="item-name">Подарок #2</div>
-        <div class="item-price">50 Stars</div>
-        <button type="button" onclick="sendAction('gift_2', 50)">Выбрать</button>
-      </div>
+<div class="header">
+  <div class="logo">⚡ StarUP</div>
+  <div class="balance-box">
+    <span class="balance-val" id="balanceDisplay">0 💰</span>
+    <button class="btn-sm" onclick="openTopup()">+ ⭐</button>
+    <button class="btn-sm btn-out" onclick="showToast('Вывод средств временно недоступен')">Вывод</button>
+  </div>
+</div>
+
+<div class="wheel-card">
+  <div class="wheel-wrap">
+    <svg class="wheel" viewBox="0 0 180 180">
+      <circle class="wheel-bg" cx="90" cy="90" r="76"></circle>
+      <circle class="wheel-chance" id="chanceArc" cx="90" cy="90" r="76" stroke-dasharray="0 478"></circle>
+    </svg>
+    <div class="pointer-orbit" id="pointerOrbit"><div class="pointer"></div></div>
+    <div class="wheel-center">
+      <div class="chance-num" id="chanceText">0%</div>
+      <div class="chance-lbl">Шанс успеха</div>
+      <div class="mult-badge" id="multText">x1.00</div>
     </div>
-    <div class="status" id="status"></div>
   </div>
+  <div id="targetInfo" style="font-size:13px; color:var(--muted);">Выберите предмет для апгрейда</div>
+</div>
 
-  <script>
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    const greeting = document.getElementById("user-greeting");
-    const statusEl = document.getElementById("status");
+<div class="controls">
+  <div class="row-lbl">
+    <span>Сумма ставки (монеты)</span>
+    <span id="maxBetHint">Мин: 1</span>
+  </div>
+  <div class="bet-input-wrap">
+    <input type="number" id="betInput" value="25" min="1" oninput="recalc()">
+  </div>
+  <div class="quick-btns">
+    <button class="q-btn" onclick="setBetPct(0.1)">10%</button>
+    <button class="q-btn" onclick="setBetPct(0.25)">25%</button>
+    <button class="q-btn" onclick="setBetPct(0.5)">50%</button>
+    <button class="q-btn" onclick="setBetPct(1.0)">MAX</button>
+  </div>
+  <button class="btn-main" id="upgradeBtn" onclick="doUpgrade()">АПГРЕЙД</button>
+</div>
 
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-      if (user) {
-        const label = user.username ? `@${user.username}` : user.first_name;
-        greeting.textContent = `Привет, ${label} (ID: ${user.id})`;
-      } else {
-        greeting.textContent = "Открой страницу внутри Telegram, чтобы подтянулся профиль.";
-      }
-    } else {
-      greeting.textContent = "Открой страницу внутри Telegram, чтобы подтянулся профиль.";
+<div class="section-title">Целевой предмет</div>
+<div class="items-grid" id="itemsGrid"></div>
+
+<div class="section-title">Последние попытки</div>
+<div class="history-list" id="historyList"></div>
+
+<div class="modal-backdrop" id="topupModal" onclick="if(event.target===this)closeTopup()">
+  <div class="modal">
+    <h3>Пополнение Telegram Stars</h3>
+    <p>1 ⭐ = 10 игровых монет. Мгновенное зачисление.</p>
+    <div class="stars-grid">
+      <div class="star-pack" onclick="buyStars(10)"><b>10 ⭐</b><span>100 монет</span></div>
+      <div class="star-pack" onclick="buyStars(50)"><b>50 ⭐</b><span>500 монет</span></div>
+      <div class="star-pack" onclick="buyStars(100)"><b>100 ⭐</b><span>1 000 монет</span></div>
+      <div class="star-pack" onclick="buyStars(250)"><b>250 ⭐</b><span>2 500 монет</span></div>
+    </div>
+    <button class="btn-sm btn-out" style="width:100%; padding:10px;" onclick="closeTopup()">Закрыть</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const API_BASE = "https://bot-1798224307-1026-proniks.bothost.tech";
+  const tg = window.Telegram ? window.Telegram.WebApp : null;
+  if (tg) { tg.ready(); tg.expand(); }
+
+  const user = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user)
+    ? tg.initDataUnsafe.user
+    : { id: 123456789, first_name: "Tester" };
+
+  let balance = 100;
+  let items = [
+    { id: 1, name: "Звёздный осколок", price: 50, icon: "✨" },
+    { id: 2, name: "Неоновый кристалл", price: 150, icon: "💎" },
+    { id: 3, name: "Кибер-сфера", price: 400, icon: "🔮" },
+    { id: 4, name: "Плазменный реактор", price: 1000, icon: "⚛️" },
+    { id: 5, name: "Корона Галактики", price: 2500, icon: "👑" }
+  ];
+  let selectedItem = items[0];
+  let currentRot = 0;
+  let spinning = false;
+  const CIRC = 2 * Math.PI * 76;
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.style.display = "none", 2600);
+  }
+
+  function renderItems() {
+    const grid = document.getElementById("itemsGrid");
+    grid.innerHTML = items.map(it => `
+      <div class="item-card ${selectedItem && selectedItem.id === it.id ? 'active' : ''}" onclick="selectItem(${it.id})">
+        <div class="item-icon">${it.icon}</div>
+        <div>
+          <div class="item-name">${it.name}</div>
+          <div class="item-price">${it.price} 💰</div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function selectItem(id) {
+    if (spinning) return;
+    selectedItem = items.find(i => i.id === id);
+    renderItems();
+    recalc();
+  }
+
+  function setBetPct(pct) {
+    if (spinning) return;
+    let val = Math.floor(balance * pct);
+    if (selectedItem && val >= selectedItem.price) {
+      val = Math.max(1, selectedItem.price - 1);
     }
+    document.getElementById("betInput").value = Math.max(1, val);
+    recalc();
+  }
 
-    function sendAction(itemId, stars) {
-      const payload = JSON.stringify({ action: "select_gift", item_id: itemId, stars });
-      if (tg && tg.initData) {
-        tg.sendData(payload);
-      } else {
-        statusEl.textContent = `Тестовый режим (вне Telegram): ${payload}`;
-      }
+  function recalc() {
+    const bet = parseFloat(document.getElementById("betInput").value) || 0;
+    if (!selectedItem || bet <= 0 || bet >= selectedItem.price) {
+      document.getElementById("chanceText").textContent = "0%";
+      document.getElementById("multText").textContent = "x0.00";
+      document.getElementById("chanceArc").setAttribute("stroke-dasharray", `0 ${CIRC}`);
+      document.getElementById("targetInfo").textContent = selectedItem
+        ? `Ставка должна быть меньше ${selectedItem.price} 💰`
+        : "Выберите предмет";
+      return;
     }
-  </script>
+    const raw = (bet / selectedItem.price) * 0.92;
+    const chance = Math.min(Math.max(raw * 100, 1.0), 80.0);
+    const mult = selectedItem.price / bet;
+    document.getElementById("chanceText").textContent = chance.toFixed(1) + "%";
+    document.getElementById("multText").textContent = "x" + mult.toFixed(2);
+    const arcLen = (chance / 100) * CIRC;
+    document.getElementById("chanceArc").setAttribute("stroke-dasharray", `${arcLen} ${CIRC}`);
+    document.getElementById("targetInfo").textContent = `Цель: ${selectedItem.icon} ${selectedItem.name} (${selectedItem.price} 💰)`;
+  }
+
+  function renderHistory(list) {
+    const el = document.getElementById("historyList");
+    if (!list || !list.length) {
+      el.innerHTML = `<div class="hist-row" style="color:var(--muted)">Пока нет попыток</div>`;
+      return;
+    }
+    el.innerHTML = list.map(h => `
+      <div class="hist-row">
+        <span>${h.target} (${h.chance}%)</span>
+        <span class="${h.won ? 'win-tag' : 'lose-tag'}">${h.won ? '+' + h.reward + ' 💰' : '-' + h.bet + ' 💰'}</span>
+      </div>
+    `).join("");
+  }
+
+  async function loadState() {
+    renderItems();
+    recalc();
+    try {
+      const res = await fetch(`${API_BASE}/api/state?user_id=${user.id}&username=${encodeURIComponent(user.first_name || "Player")}`);
+      const data = await res.json();
+      if (typeof data.balance === "number") {
+        balance = data.balance;
+        document.getElementById("balanceDisplay").textContent = balance.toFixed(0) + " 💰";
+      }
+      if (Array.isArray(data.items) && data.items.length) {
+        items = data.items;
+        if (!selectedItem) selectedItem = items[0];
+        renderItems();
+        recalc();
+      }
+      renderHistory(data.history);
+    } catch (e) {
+      document.getElementById("balanceDisplay").textContent = balance.toFixed(0) + " 💰";
+    }
+  }
+
+  async function doUpgrade() {
+    if (spinning) return;
+    const bet = parseFloat(document.getElementById("betInput").value) || 0;
+    if (!selectedItem) return showToast("Выберите предмет");
+    if (bet <= 0 || bet > balance) return showToast("Недостаточно монет");
+    if (bet >= selectedItem.price) return showToast("Ставка должна быть меньше цены цели");
+
+    spinning = true;
+    document.getElementById("upgradeBtn").disabled = true;
+
+    try {
+      const res = await fetch(`${API_BASE}/api/upgrade`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: user.id, bet, item_id: selectedItem.id })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        spinning = false;
+        document.getElementById("upgradeBtn").disabled = false;
+        return showToast(data.error || "Ошибка апгрейда");
+      }
+
+      const targetAngle = (data.roll / 100) * 360;
+      const extraSpins = 360 * 5;
+      const delta = ((targetAngle - (currentRot % 360)) + 360) % 360;
+      currentRot += extraSpins + delta;
+      document.getElementById("pointerOrbit").style.transform = `rotate(${currentRot}deg)`;
+
+      setTimeout(() => {
+        balance = data.balance;
+        document.getElementById("balanceDisplay").textContent = balance.toFixed(0) + " 💰";
+        showToast(data.won ? `🎉 Успех! Выигрыш +${data.reward} 💰` : "💥 Неудача, попробуй ещё раз");
+        spinning = false;
+        document.getElementById("upgradeBtn").disabled = false;
+        loadState();
+      }, 3300);
+    } catch (e) {
+      spinning = false;
+      document.getElementById("upgradeBtn").disabled = false;
+      showToast("Нет связи с сервером бота");
+    }
+  }
+
+  function openTopup() { document.getElementById("topupModal").style.display = "flex"; }
+  function closeTopup() { document.getElementById("topupModal").style.display = "none"; }
+
+  async function buyStars(stars) {
+    try {
+      const res = await fetch(`${API_BASE}/api/invoice`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ stars })
+      });
+      const data = await res.json();
+      if (data.invoice_link && tg && tg.openInvoice) {
+        closeTopup();
+        tg.openInvoice(data.invoice_link, (status) => {
+          if (status === "paid") {
+            showToast("Оплата прошла! Обновляем баланс...");
+            setTimeout(loadState, 1200);
+          }
+        });
+      } else if (data.invoice_link) {
+        window.open(data.invoice_link, "_blank");
+      } else {
+        showToast("Ошибка создания счёта");
+      }
+    } catch (e) {
+      showToast("Сервер оплаты недоступен");
+    }
+  }
+
+  loadState();
+</script>
 </body>
 </html>
